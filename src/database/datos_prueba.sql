@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 USE barberfranz;
 
 INSERT INTO servicios (nombre, descripcion, duracion_min, precio) VALUES
