@@ -1,31 +1,18 @@
-CREATE DATABASE IF NOT EXISTS barberfranz
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+SET NAMES utf8mb4;
+DROP DATABASE IF EXISTS barberfranz;
+CREATE DATABASE barberfranz CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE barberfranz;
 
+-- Usuario: generaliza Cliente y Administrador
 CREATE TABLE usuarios (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  email VARCHAR(100) NOT NULL UNIQUE,
-  password_hash VARCHAR(255) NOT NULL,
-  rol ENUM('cliente','barbero','admin') NOT NULL DEFAULT 'cliente',
-  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE clientes (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  usuario_id INT NOT NULL UNIQUE,
   nombres VARCHAR(80) NOT NULL,
   apellidos VARCHAR(80) NOT NULL,
   telefono VARCHAR(20),
-  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
-);
-
-CREATE TABLE barberos (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  usuario_id INT NULL UNIQUE,
-  nombres VARCHAR(80) NOT NULL,
-  telefono VARCHAR(20),
-  activo TINYINT(1) NOT NULL DEFAULT 1,
-  FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  rol ENUM('cliente','admin') NOT NULL DEFAULT 'cliente',
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE servicios (
@@ -37,19 +24,28 @@ CREATE TABLE servicios (
   activo TINYINT(1) NOT NULL DEFAULT 1
 );
 
+-- Bloques de atención (RF-12). dia_semana: 1 = lunes ... 7 = domingo
+CREATE TABLE horarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  dia_semana TINYINT NOT NULL,
+  hora TIME NOT NULL,
+  activo TINYINT(1) NOT NULL DEFAULT 1,
+  UNIQUE KEY uq_dia_hora (dia_semana, hora)
+);
+
 CREATE TABLE citas (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  cliente_id INT NOT NULL,
-  barbero_id INT NOT NULL,
+  usuario_id INT NOT NULL,
   servicio_id INT NOT NULL,
   fecha DATE NOT NULL,
   hora TIME NOT NULL,
-  estado ENUM('pendiente','confirmada','cancelada','atendida') NOT NULL DEFAULT 'pendiente',
-  notas VARCHAR(255),
+  estado ENUM('pendiente','confirmada','cancelada') NOT NULL DEFAULT 'pendiente',
   creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_barbero_fecha_hora (barbero_id, fecha, hora),
-  FOREIGN KEY (cliente_id) REFERENCES clientes(id),
-  FOREIGN KEY (barbero_id) REFERENCES barberos(id),
+  -- Vale 1 si la cita ocupa el horario; NULL si está cancelada
+  ocupa TINYINT AS (IF(estado = 'cancelada', NULL, 1)) PERSISTENT,
+  -- RN-05: un horario ocupado no puede asignarse otra vez
+  UNIQUE KEY uq_horario_ocupado (fecha, hora, ocupa),
+  FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
   FOREIGN KEY (servicio_id) REFERENCES servicios(id)
 );
 
