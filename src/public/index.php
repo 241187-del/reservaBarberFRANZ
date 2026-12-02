@@ -1,5 +1,6 @@
 <?php
 define('RAIZ', dirname(__DIR__));
+session_start();
 require RAIZ . '/config/database.php';
 
 function vista(string $nombre, array $datos = []): void
@@ -10,9 +11,38 @@ function vista(string $nombre, array $datos = []): void
     require RAIZ . '/app/views/layout/pie.php';
 }
 
+// Escapa texto para mostrarlo de forma segura en HTML
+function e($texto): string
+{
+    return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
+}
+
+function redirigir(string $ruta): void
+{
+    header('Location: index.php?ruta=' . $ruta);
+    exit;
+}
+
+function usuarioActual(): ?array
+{
+    return $_SESSION['usuario'] ?? null;
+}
+
+// RN-03: las reservas exigen sesión iniciada
+function requerirLogin(): void
+{
+    if (!usuarioActual()) {
+        $_SESSION['volver'] = $_GET['ruta'] ?? 'inicio';
+        redirigir('login');
+    }
+}
+
 // Rutas del sistema: 'ruta' => [Controlador, método]
 $rutas = [
-    'inicio' => ['InicioController', 'index'],
+    'inicio'   => ['InicioController', 'index'],
+    'registro' => ['AuthController', 'registro'],
+    'login'    => ['AuthController', 'login'],
+    'logout'   => ['AuthController', 'logout'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';

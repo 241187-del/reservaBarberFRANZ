@@ -9,3 +9,10 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; color: #2
 .tarjeta { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 .precio { font-weight: bold; color: #b8860b; }
 .pie { text-align: center; padding: 20px; color: #666; }
+
+.formulario { max-width: 420px; margin: 20px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.formulario label { display: block; margin-bottom: 12px; font-size: .9rem; }
+.formulario input { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #bbb; border-radius: 4px; font-size: 1rem; }
+.formulario button { width: 100%; padding: 10px; background: #111; color: #fff; border: 0; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+.alerta { background: #fdecea; color: #b3261e; padding: 8px 12px; border-radius: 4px; }
+.saludo { margin-left: 16px; color: #ddd; }
