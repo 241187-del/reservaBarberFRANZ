@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; color: #222; }
+.menu { background: #111; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; }
+.menu a { color: #fff; text-decoration: none; margin-left: 16px; }
+.logo { font-weight: bold; font-size: 1.2rem; }
+.contenedor { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.portada { text-align: center; padding: 40px 0; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.tarjeta { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.precio { font-weight: bold; color: #b8860b; }
+.pie { text-align: center; padding: 20px; color: #666; }
