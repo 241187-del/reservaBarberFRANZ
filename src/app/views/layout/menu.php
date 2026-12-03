@@ -4,6 +4,7 @@
         <a href="index.php?ruta=inicio">Inicio</a>
         <a href="index.php?ruta=reservar">Reservar</a>
         <?php if (usuarioActual()): ?>
+            <a href="index.php?ruta=mis_citas">Mis citas</a>
             <span class="saludo">Hola, <?= e(usuarioActual()['nombres']) ?></span>
             <a href="index.php?ruta=logout">Cerrar sesión</a>
         <?php else: ?>

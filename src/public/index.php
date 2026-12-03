@@ -1,6 +1,7 @@
 <?php
 define('RAIZ', dirname(__DIR__));
 session_start();
+date_default_timezone_set('America/Lima');
 require RAIZ . '/config/database.php';
 
 function vista(string $nombre, array $datos = []): void
@@ -43,6 +44,10 @@ $rutas = [
     'registro' => ['AuthController', 'registro'],
     'login'    => ['AuthController', 'login'],
     'logout'   => ['AuthController', 'logout'],
+    'reservar'  => ['ReservaController', 'reservar'],
+    'confirmar' => ['ReservaController', 'confirmar'],
+    'mis_citas' => ['ReservaController', 'mis_citas'],
+    'cancelar'  => ['ReservaController', 'cancelar'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';

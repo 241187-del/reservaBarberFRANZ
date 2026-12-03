@@ -16,3 +16,17 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; color: #2
 .formulario button { width: 100%; padding: 10px; background: #111; color: #fff; border: 0; border-radius: 4px; font-size: 1rem; cursor: pointer; }
 .alerta { background: #fdecea; color: #b3261e; padding: 8px 12px; border-radius: 4px; }
 .saludo { margin-left: 16px; color: #ddd; }
+
+.ancho { max-width: 560px; }
+.formulario select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #bbb; border-radius: 4px; font-size: 1rem; }
+.horas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.formulario .hora { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #bbb; border-radius: 6px; margin: 0; cursor: pointer; }
+.formulario .hora input { width: auto; margin: 0; }
+.aviso { background: #e8f5e9; color: #1b5e20; padding: 8px 12px; border-radius: 4px; }
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+.tabla th, .tabla td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+.estado { padding: 2px 8px; border-radius: 10px; font-size: .8rem; }
+.estado.pendiente { background: #fff3cd; color: #8a6d00; }
+.estado.confirmada { background: #e8f5e9; color: #1b5e20; }
+.estado.cancelada { background: #eee; color: #777; }
+.boton-chico { padding: 4px 10px; background: #b3261e; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
