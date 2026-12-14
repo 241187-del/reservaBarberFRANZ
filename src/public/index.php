@@ -38,16 +38,30 @@ function requerirLogin(): void
     }
 }
 
+// Solo el administrador puede entrar a las pantallas de gestión
+function requerirAdmin(): void
+{
+    requerirLogin();
+    if (usuarioActual()['rol'] !== 'admin') {
+        http_response_code(403);
+        echo 'Acceso denegado';
+        exit;
+    }
+}
+
 // Rutas del sistema: 'ruta' => [Controlador, método]
 $rutas = [
-    'inicio'   => ['InicioController', 'index'],
-    'registro' => ['AuthController', 'registro'],
-    'login'    => ['AuthController', 'login'],
-    'logout'   => ['AuthController', 'logout'],
-    'reservar'  => ['ReservaController', 'reservar'],
-    'confirmar' => ['ReservaController', 'confirmar'],
-    'mis_citas' => ['ReservaController', 'mis_citas'],
-    'cancelar'  => ['ReservaController', 'cancelar'],
+    'inicio'       => ['InicioController', 'index'],
+    'registro'     => ['AuthController', 'registro'],
+    'login'        => ['AuthController', 'login'],
+    'logout'       => ['AuthController', 'logout'],
+    'reservar'     => ['ReservaController', 'reservar'],
+    'confirmar'    => ['ReservaController', 'confirmar'],
+    'mis_citas'    => ['ReservaController', 'mis_citas'],
+    'cancelar'     => ['ReservaController', 'cancelar'],
+    'admin'        => ['AdminController', 'panel'],
+    'admin_citas'  => ['AdminController', 'citas'],
+    'admin_estado' => ['AdminController', 'cambiarEstado'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';

@@ -44,4 +44,68 @@ class Cita
         $st->execute([$id, $usuarioId]);
         return $st->rowCount() > 0;
     }
+
+    // ---- Administrador (RF-10) ----
+
+    // Todas las citas, con filtros opcionales por fecha y estado
+    public static function todas(string $fecha = '', string $estado = ''): array
+    {
+        $sql = 'SELECT c.id, c.fecha, TIME_FORMAT(c.hora, "%H:%i") AS hora, c.estado,
+                       s.nombre AS servicio, s.precio,
+                       CONCAT(u.nombres, " ", u.apellidos) AS cliente, u.telefono
+                FROM citas c
+                JOIN servicios s ON s.id = c.servicio_id
+                JOIN usuarios u ON u.id = c.usuario_id
+                WHERE 1 = 1';
+        $params = [];
+
+        if ($fecha !== '') {
+            $sql .= ' AND c.fecha = ?';
+            $params[] = $fecha;
+        }
+        if ($estado !== '') {
+            $sql .= ' AND c.estado = ?';
+            $params[] = $estado;
+        }
+
+        $sql .= ' ORDER BY c.fecha ASC, c.hora ASC';
+
+        $st = conectar()->prepare($sql);
+        $st->execute($params);
+        return $st->fetchAll();
+    }
+
+    // Confirmar: solo desde "pendiente". Cancelar: desde "pendiente" o "confirmada".
+    public static function cambiarEstado(int $id, string $nuevo): bool
+    {
+        if ($nuevo === 'confirmada') {
+            $sql = 'UPDATE citas SET estado = "confirmada" WHERE id = ? AND estado = "pendiente"';
+        } elseif ($nuevo === 'cancelada') {
+            $sql = 'UPDATE citas SET estado = "cancelada"
+                    WHERE id = ? AND estado IN ("pendiente", "confirmada")';
+        } else {
+            return false;
+        }
+
+        $st = conectar()->prepare($sql);
+        $st->execute([$id]);
+        return $st->rowCount() > 0;
+    }
+
+    // Números para el panel del administrador
+    public static function resumen(): array
+    {
+        $pdo = conectar();
+        return [
+            'pendientes' => (int) $pdo->query(
+                'SELECT COUNT(*) FROM citas WHERE estado = "pendiente" AND fecha >= CURDATE()'
+            )->fetchColumn(),
+            'hoy' => (int) $pdo->query(
+                'SELECT COUNT(*) FROM citas WHERE fecha = CURDATE() AND estado <> "cancelada"'
+            )->fetchColumn(),
+            'confirmadas' => (int) $pdo->query(
+                'SELECT COUNT(*) FROM citas WHERE estado = "confirmada" AND fecha >= CURDATE()'
+            )->fetchColumn(),
+        ];
+    }
 }
