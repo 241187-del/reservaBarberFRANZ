@@ -2,6 +2,7 @@
     <span class="logo">Barber Franz</span>
     <nav>
         <a href="index.php?ruta=inicio">Inicio</a>
+        <a href="index.php?ruta=catalogo">Catálogo</a>
 
         <?php if (usuarioActual() && usuarioActual()['rol'] === 'admin'): ?>
             <a href="index.php?ruta=admin">Panel</a>
