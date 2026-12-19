@@ -3,6 +3,7 @@
     <nav>
         <a href="index.php?ruta=inicio">Inicio</a>
         <a href="index.php?ruta=catalogo">Catálogo</a>
+        <a href="index.php?ruta=galeria">Galería</a>
 
         <?php if (usuarioActual() && usuarioActual()['rol'] === 'admin'): ?>
             <a href="index.php?ruta=admin">Panel</a>
