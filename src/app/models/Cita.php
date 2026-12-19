@@ -32,6 +32,21 @@ class Cita
         return $st->fetchAll();
     }
 
+    // Una cita del cliente, solo si le pertenece
+    public static function buscarPropia(int $id, int $usuarioId): ?array
+    {
+        $st = conectar()->prepare(
+            'SELECT c.id, c.fecha, TIME_FORMAT(c.hora, "%H:%i") AS hora, c.estado,
+                    s.nombre AS servicio, s.precio
+             FROM citas c
+             JOIN servicios s ON s.id = c.servicio_id
+             WHERE c.id = ? AND c.usuario_id = ?'
+        );
+        $st->execute([$id, $usuarioId]);
+        $fila = $st->fetch();
+        return $fila ?: null;
+    }
+
     // Solo el dueño puede cancelar, y solo citas futuras (RN-08)
     public static function cancelar(int $id, int $usuarioId): bool
     {
@@ -43,6 +58,27 @@ class Cita
         );
         $st->execute([$id, $usuarioId]);
         return $st->rowCount() > 0;
+    }
+
+    // CU-06 / RN-07: solo citas propias, pendientes y futuras.
+    // Devuelve false si el nuevo horario ya está ocupado o la cita no se puede mover.
+    public static function reprogramar(int $id, int $usuarioId, string $fecha, string $hora): bool
+    {
+        try {
+            $st = conectar()->prepare(
+                'UPDATE citas SET fecha = ?, hora = ?
+                 WHERE id = ? AND usuario_id = ?
+                   AND estado = "pendiente"
+                   AND TIMESTAMP(fecha, hora) > NOW()'
+            );
+            $st->execute([$fecha, $hora, $id, $usuarioId]);
+            return $st->rowCount() > 0;
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') {
+                return false;
+            }
+            throw $e;
+        }
     }
 
     // ---- Administrador (RF-10) ----

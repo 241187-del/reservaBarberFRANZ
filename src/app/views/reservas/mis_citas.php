@@ -20,7 +20,11 @@
                     <td><?= e($c['hora']) ?></td>
                     <td>S/ <?= number_format($c['precio'], 2) ?></td>
                     <td><span class="estado <?= e($c['estado']) ?>"><?= e(ucfirst($c['estado'])) ?></span></td>
-                    <td>
+                    <td class="acciones">
+                        <?php if ($c['estado'] === 'pendiente' && $futura): ?>
+                            <a class="boton-chico oscuro enlace-boton"
+                               href="index.php?ruta=reprogramar&id=<?= (int) $c['id'] ?>">Reprogramar</a>
+                        <?php endif; ?>
                         <?php if ($c['estado'] !== 'cancelada' && $futura): ?>
                             <form method="post" action="index.php?ruta=cancelar"
                                   onsubmit="return confirm('¿Cancelar esta cita?');">

@@ -97,6 +97,71 @@ class ReservaController
         redirigir('mis_citas');
     }
 
+    // CU-06: reprogramar una cita pendiente (nueva fecha y horario)
+    public function reprogramar(): void
+    {
+        requerirLogin();
+        $usuarioId = usuarioActual()['id'];
+
+        // Paso final: guardar la nueva fecha y hora
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id    = (int) ($_POST['id'] ?? 0);
+            $fecha = $_POST['fecha'] ?? '';
+            $hora  = $_POST['hora'] ?? '';
+            $volver = "index.php?ruta=reprogramar&id=$id&fecha=" . urlencode($fecha);
+
+            $cita = Cita::buscarPropia($id, $usuarioId);
+            $valida = $cita
+                && $cita['estado'] === 'pendiente'
+                && $this->fechaValida($fecha)
+                && in_array($hora, Horario::disponibles($fecha), true);
+
+            if (!$valida || !Cita::reprogramar($id, $usuarioId, $fecha, $hora . ':00')) {
+                $_SESSION['error'] = 'Horario no disponible. Elige otro.';
+                header("Location: $volver");
+                exit;
+            }
+
+            $_SESSION['aviso'] = 'Tu cita fue reprogramada.';
+            redirigir('mis_citas');
+        }
+
+        // Paso 1: mostrar la cita y los horarios libres de la fecha elegida
+        $id   = (int) ($_GET['id'] ?? 0);
+        $cita = Cita::buscarPropia($id, $usuarioId);
+
+        if (!$cita || $cita['estado'] !== 'pendiente') {
+            $_SESSION['aviso'] = 'Esa cita no se puede reprogramar.';
+            redirigir('mis_citas');
+        }
+
+        $fecha   = $_GET['fecha'] ?? '';
+        $horas   = [];
+        $buscado = false;
+
+        $error = $_SESSION['error'] ?? '';
+        unset($_SESSION['error']);
+
+        if ($fecha !== '') {
+            if (!$this->fechaValida($fecha)) {
+                $error = 'Elige una fecha válida (hasta ' . self::DIAS_MAX . ' días).';
+            } else {
+                $buscado = true;
+                $horas   = Horario::disponibles($fecha);
+            }
+        }
+
+        vista('reservas/reprogramar', [
+            'cita'    => $cita,
+            'fecha'   => $fecha,
+            'horas'   => $horas,
+            'buscado' => $buscado,
+            'error'   => $error,
+            'min'     => date('Y-m-d'),
+            'max'     => date('Y-m-d', strtotime('+' . self::DIAS_MAX . ' days')),
+        ]);
+    }
+
     private function fechaValida(string $fecha): bool
     {
         $d = DateTime::createFromFormat('Y-m-d', $fecha);

@@ -59,6 +59,7 @@ $rutas = [
     'confirmar'    => ['ReservaController', 'confirmar'],
     'mis_citas'    => ['ReservaController', 'mis_citas'],
     'cancelar'     => ['ReservaController', 'cancelar'],
+    'reprogramar'  => ['ReservaController', 'reprogramar'],
     'catalogo'     => ['CatalogoController', 'index'],
     'galeria'      => ['GaleriaController', 'index'],
     'admin'        => ['AdminController', 'panel'],
