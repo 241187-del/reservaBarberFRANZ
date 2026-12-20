@@ -12,6 +12,7 @@
             <a href="index.php?ruta=admin_horarios">Horarios</a>
             <a href="index.php?ruta=admin_productos">Productos</a>
             <a href="index.php?ruta=admin_galeria">Fotos</a>
+            <a href="index.php?ruta=admin_reportes">Reportes</a>
         <?php else: ?>
             <a href="index.php?ruta=reservar">Reservar</a>
             <?php if (usuarioActual()): ?>

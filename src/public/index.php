@@ -77,6 +77,8 @@ $rutas = [
     'admin_galeria'          => ['AdminGaleriaController', 'index'],
     'admin_galeria_subir'    => ['AdminGaleriaController', 'subir'],
     'admin_galeria_eliminar' => ['AdminGaleriaController', 'eliminar'],
+    'admin_reportes'         => ['AdminReporteController', 'index'],
+    'admin_reportes_csv'     => ['AdminReporteController', 'csv'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';
