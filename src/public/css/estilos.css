@@ -51,3 +51,10 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; color: #2
 .trabajo figcaption { padding: 10px 12px; font-size: .95rem; }
 
 .enlace-boton { text-decoration: none; display: inline-block; }
+
+.dias { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+.bloques { display: flex; flex-wrap: wrap; gap: 6px; }
+.bloques form { margin: 0; }
+.bloque { padding: 6px 10px; border: 0; border-radius: 6px; font-size: .9rem; cursor: pointer; }
+.bloque.activo { background: #e8f5e9; color: #1b5e20; }
+.bloque.inactivo { background: #eee; color: #888; text-decoration: line-through; }

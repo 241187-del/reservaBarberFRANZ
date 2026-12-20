@@ -68,6 +68,9 @@ $rutas = [
     'admin_servicios' => ['AdminServicioController', 'index'],
     'admin_servicio_guardar' => ['AdminServicioController', 'guardar'],
     'admin_servicio_estado'  => ['AdminServicioController', 'cambiarEstado'],
+    'admin_horarios'         => ['AdminHorarioController', 'index'],
+    'admin_horario_agregar'  => ['AdminHorarioController', 'agregar'],
+    'admin_horario_estado'   => ['AdminHorarioController', 'cambiarEstado'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';

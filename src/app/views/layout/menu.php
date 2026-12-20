@@ -9,6 +9,7 @@
             <a href="index.php?ruta=admin">Panel</a>
             <a href="index.php?ruta=admin_citas">Citas</a>
             <a href="index.php?ruta=admin_servicios">Servicios</a>
+            <a href="index.php?ruta=admin_horarios">Horarios</a>
         <?php else: ?>
             <a href="index.php?ruta=reservar">Reservar</a>
             <?php if (usuarioActual()): ?>
