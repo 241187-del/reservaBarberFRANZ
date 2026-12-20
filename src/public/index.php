@@ -1,6 +1,10 @@
 <?php
 define('RAIZ', dirname(__DIR__));
+
+// La cookie de sesión no es accesible desde JavaScript y no viaja en envíos de otros sitios
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
+
 date_default_timezone_set('America/Lima');
 require RAIZ . '/config/database.php';
 
@@ -48,6 +52,35 @@ function requerirAdmin(): void
         exit;
     }
 }
+
+// Token secreto de la sesión, para proteger los formularios (CSRF)
+function tokenCsrf(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+// Toda petición POST debe traer el token correcto
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $enviado = (string) ($_POST['_token'] ?? '');
+    if (!hash_equals(tokenCsrf(), $enviado)) {
+        http_response_code(403);
+        echo 'Solicitud no válida. Recarga la página e inténtalo de nuevo.';
+        exit;
+    }
+}
+
+// Agrega el token oculto a cada formulario <form method="post"> de la página
+$token = tokenCsrf();
+ob_start(function (string $html) use ($token): string {
+    return preg_replace_callback(
+        '/<form\b[^>]*\bmethod="post"[^>]*>/i',
+        fn(array $m): string => $m[0] . '<input type="hidden" name="_token" value="' . $token . '">',
+        $html
+    );
+});
 
 // Rutas del sistema: 'ruta' => [Controlador, método]
 $rutas = [
