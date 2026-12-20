@@ -10,6 +10,7 @@
             <a href="index.php?ruta=admin_citas">Citas</a>
             <a href="index.php?ruta=admin_servicios">Servicios</a>
             <a href="index.php?ruta=admin_horarios">Horarios</a>
+            <a href="index.php?ruta=admin_productos">Productos</a>
         <?php else: ?>
             <a href="index.php?ruta=reservar">Reservar</a>
             <?php if (usuarioActual()): ?>
