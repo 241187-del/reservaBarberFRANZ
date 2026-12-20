@@ -51,20 +51,23 @@ function requerirAdmin(): void
 
 // Rutas del sistema: 'ruta' => [Controlador, método]
 $rutas = [
-    'inicio'       => ['InicioController', 'index'],
-    'registro'     => ['AuthController', 'registro'],
-    'login'        => ['AuthController', 'login'],
-    'logout'       => ['AuthController', 'logout'],
-    'reservar'     => ['ReservaController', 'reservar'],
-    'confirmar'    => ['ReservaController', 'confirmar'],
-    'mis_citas'    => ['ReservaController', 'mis_citas'],
-    'cancelar'     => ['ReservaController', 'cancelar'],
-    'reprogramar'  => ['ReservaController', 'reprogramar'],
-    'catalogo'     => ['CatalogoController', 'index'],
-    'galeria'      => ['GaleriaController', 'index'],
-    'admin'        => ['AdminController', 'panel'],
-    'admin_citas'  => ['AdminController', 'citas'],
-    'admin_estado' => ['AdminController', 'cambiarEstado'],
+    'inicio'          => ['InicioController', 'index'],
+    'registro'        => ['AuthController', 'registro'],
+    'login'           => ['AuthController', 'login'],
+    'logout'          => ['AuthController', 'logout'],
+    'reservar'        => ['ReservaController', 'reservar'],
+    'confirmar'       => ['ReservaController', 'confirmar'],
+    'mis_citas'       => ['ReservaController', 'mis_citas'],
+    'cancelar'        => ['ReservaController', 'cancelar'],
+    'reprogramar'     => ['ReservaController', 'reprogramar'],
+    'catalogo'        => ['CatalogoController', 'index'],
+    'galeria'         => ['GaleriaController', 'index'],
+    'admin'           => ['AdminController', 'panel'],
+    'admin_citas'     => ['AdminController', 'citas'],
+    'admin_estado'    => ['AdminController', 'cambiarEstado'],
+    'admin_servicios' => ['AdminServicioController', 'index'],
+    'admin_servicio_guardar' => ['AdminServicioController', 'guardar'],
+    'admin_servicio_estado'  => ['AdminServicioController', 'cambiarEstado'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';

@@ -8,6 +8,7 @@
         <?php if (usuarioActual() && usuarioActual()['rol'] === 'admin'): ?>
             <a href="index.php?ruta=admin">Panel</a>
             <a href="index.php?ruta=admin_citas">Citas</a>
+            <a href="index.php?ruta=admin_servicios">Servicios</a>
         <?php else: ?>
             <a href="index.php?ruta=reservar">Reservar</a>
             <?php if (usuarioActual()): ?>
