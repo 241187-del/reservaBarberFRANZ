@@ -74,6 +74,9 @@ $rutas = [
     'admin_productos'        => ['AdminProductoController', 'index'],
     'admin_producto_guardar' => ['AdminProductoController', 'guardar'],
     'admin_producto_estado'  => ['AdminProductoController', 'cambiarEstado'],
+    'admin_galeria'          => ['AdminGaleriaController', 'index'],
+    'admin_galeria_subir'    => ['AdminGaleriaController', 'subir'],
+    'admin_galeria_eliminar' => ['AdminGaleriaController', 'eliminar'],
 ];
 
 $ruta = $_GET['ruta'] ?? 'inicio';

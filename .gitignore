@@ -1,1 +1,3 @@
 src/config/database.php
+src/public/img/galeria/*
+!src/public/img/galeria/.gitkeep
