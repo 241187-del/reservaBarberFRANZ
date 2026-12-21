@@ -164,7 +164,7 @@ class ReservaController
 
     private function fechaValida(string $fecha): bool
     {
-        $d = DateTime::createFromFormat('Y-m-d', $fecha);
+        $d = DateTime::createFromFormat('!Y-m-d', $fecha);
         if (!$d || $d->format('Y-m-d') !== $fecha) {
             return false;
         }
